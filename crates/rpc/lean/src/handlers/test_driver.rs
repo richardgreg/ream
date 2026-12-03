@@ -125,6 +125,12 @@ pub struct StateTransitionPostSummary {
     latest_block_header_slot: u64,
     latest_block_header_state_root: B256,
     historical_block_hashes_count: usize,
+    post_state_root: B256,
+    latest_justified: TestDriverCheckpoint,
+    latest_finalized: TestDriverCheckpoint,
+    justified_slots: Vec<bool>,
+    justifications_roots: Vec<B256>,
+    justifications_validators: Vec<bool>,
 }
 
 #[derive(Debug, Serialize)]
@@ -186,6 +192,18 @@ impl StateTransitionPostSummary {
             latest_block_header_slot: state.latest_block_header.slot,
             latest_block_header_state_root: state.latest_block_header.state_root,
             historical_block_hashes_count: state.historical_block_hashes.len(),
+            post_state_root: state.tree_hash_root(),
+            latest_justified: TestDriverCheckpoint {
+                slot: state.latest_justified.slot,
+                root: state.latest_justified.root,
+            },
+            latest_finalized: TestDriverCheckpoint {
+                slot: state.latest_finalized.slot,
+                root: state.latest_finalized.root,
+            },
+            justified_slots: state.justified_slots.iter().collect(),
+            justifications_roots: state.justifications_roots.to_vec(),
+            justifications_validators: state.justifications_validators.iter().collect(),
         }
     }
 }
